@@ -307,6 +307,13 @@ tr:hover .board__go .flap { text-decoration: underline; text-underline-offset: 4
 .toast { position: fixed; left: 50%; bottom: 1.4rem; z-index: 70; transform: translate(-50%, 1rem); opacity: 0; pointer-events: none; background: var(--ink); color: #fff; padding: 0.8rem 1.2rem; border-radius: 999px; font: 500 0.85rem/1.35 var(--sans); max-width: calc(100vw - 2rem); text-align: center; transition: opacity 0.3s, transform 0.3s; }
 .toast.is-on { opacity: 1; transform: translate(-50%, 0); }
 .toast b { color: var(--sun); }
+.term { position: fixed; left: 50%; bottom: 4.6rem; z-index: 70; transform: translate(-50%, 1rem); opacity: 0; pointer-events: none; display: flex; flex-wrap: wrap; align-items: center; gap: 0.1rem 0.4rem; max-width: calc(100vw - 2rem); padding: 0.85rem 1.2rem; border-radius: 0.9rem; background: #0B1A33; color: #E8EEF8; font: 500 0.95rem/1.3 var(--mono); box-shadow: 0 20px 40px -18px rgba(11, 26, 51, 0.7); transition: opacity 0.2s, transform 0.2s; }
+.term.is-on { opacity: 1; transform: translate(-50%, 0); }
+.term__p { color: #6BE6CF; }
+.term__t { color: #FFE9A8; overflow-wrap: anywhere; }
+.term__c { width: 0.55em; height: 1.1em; background: var(--sun); animation: blink 1s steps(1) infinite; }
+.term small { flex-basis: 100%; font-size: 0.66rem; color: #7F93B6; }
+@keyframes blink { 50% { opacity: 0; } }
 .confetti { position: fixed; z-index: 65; top: 0; left: 0; width: 2rem; height: 2rem; pointer-events: none; }
 
 /* ---------- reveal (one orchestrated moment per stop) ---------- */
