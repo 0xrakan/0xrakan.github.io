@@ -48,11 +48,3 @@ links:
 
 # Drop your resume at assets/Rakan-Almutairi-Resume.pdf and a download link appears automatically.
 resume: /assets/Rakan-Almutairi-Resume.pdf
-
-# Background music. Put a track you have a license for at the file path below and it plays
-# instead of the generated soundtrack. Remove the file and the site falls back to generated music.
-music:
-  file: /assets/audio/theme.mp3
-  title: Aozora
-  artist: Declan DP
-  credit_url: https://declandp.info

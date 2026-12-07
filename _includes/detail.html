@@ -1,0 +1,18 @@
+{%- assign c = include.c -%}
+<div class="detail" id="d-{{ c.id }}" data-id="{{ c.id }}" hidden>
+  <p class="detail__meta"><span class="detail__when">{{ include.when }}</span>{% if c.code and c.kind == 'course' %}<span>{{ c.code }}</span>{% endif %}</p>
+  <h2 class="detail__title">{{ c.title }}</h2>
+  {%- if c.summary %}<p class="detail__sum">{{ c.summary }}</p>{% endif %}
+  <p class="detail__tags">{% for t in c.tags %}<i class="tag t-{{ t }}">{% if t == 'break' %}Offense{% elsif t == 'defend' %}Defense{% else %}Build{% endif %}</i>{% endfor %}</p>
+  {%- for m in c.missions %}
+  <section class="m" id="m-{{ c.id }}-{{ forloop.index0 }}">
+    <h3>{{ m.title }}</h3>
+    {%- if m.team or m.role %}<p class="m__who">{{ m.team }}{% if m.team and m.role %}. {% endif %}{% if m.role %}My role: <b>{{ m.role }}</b>{% endif %}</p>{% endif %}
+    {%- if m.summary %}<p>{{ m.summary }}</p>{% endif %}
+    {%- if m.metrics %}<ul class="m__nums">{% for x in m.metrics %}<li><b>{{ x.value }}</b><span>{{ x.label }}</span></li>{% endfor %}</ul>{% endif %}
+    {%- if m.did %}<ul class="m__did">{% for d in m.did %}<li>{{ d }}</li>{% endfor %}</ul>{% endif %}
+    {%- if m.stack %}<ul class="m__stack" aria-label="Tools">{% for t in m.stack %}<li>{{ t }}</li>{% endfor %}</ul>{% endif %}
+    {%- if m.links %}<p class="m__links">{% for l in m.links %}<a href="{{ l.url }}"{% if l.url contains 'http' %} target="_blank" rel="noopener"{% endif %}>{{ l.label }}</a>{% endfor %}</p>{% endif %}
+  </section>
+  {%- endfor %}
+</div>

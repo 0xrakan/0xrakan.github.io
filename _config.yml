@@ -44,8 +44,7 @@ exclude:
   - vendor
   - tools
 
-
-# The picture shown when the link is shared.
+# The picture shown when the link is shared (WhatsApp, LinkedIn, iMessage, X).
 defaults:
   - scope:
       path: ""

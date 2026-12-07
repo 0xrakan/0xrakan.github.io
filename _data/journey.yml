@@ -8,6 +8,8 @@
 
 rings:
   - id: chicago
+    sha: b9bc19e
+    branch: depaul
     label: 2020 to 2024
     city: Chicago
     title: Where I learned to defend
@@ -36,6 +38,8 @@ rings:
             stack: [Splunk, Security Onion, Palo Alto, Cisco]
 
   - id: riyadh
+    sha: bedb7b0
+    branch: al-rajhi
     label: 2025
     city: Riyadh
     title: Breaking into a bank, on purpose
@@ -61,6 +65,8 @@ rings:
             stack: [Python, Bash]
 
   - id: f25
+    sha: bcdbb4e
+    branch: fall-2025
     label: Fall 2025
     city: Pittsburgh
     flight: {from: Riyadh, to: Pittsburgh, km: "10,913"}
@@ -193,6 +199,8 @@ rings:
             summary: Recommended PCI DSS, ISO/IEC 27001 and the NIST CSF together, written for the C-suite.
 
   - id: s26
+    sha: 68fd322
+    branch: spring-2026
     label: Spring 2026
     city: Pittsburgh
     flight: {same: true, text: "Same city, new semester. The plane does a lap."}
@@ -290,6 +298,8 @@ rings:
             stack: [Python, Scapy, Mininet, POX, OpenFlow]
 
   - id: f26
+    sha: 34170b2
+    branch: fall-2026
     label: Fall 2026
     city: Silicon Valley
     flight: {from: Pittsburgh, to: Silicon Valley, km: "3,620"}
@@ -365,6 +375,8 @@ rings:
             stack: [Threat modeling, IoT architecture]
 
   - id: s27
+    sha: 14929af
+    branch: spring-2027
     label: Spring 2027
     planned: true
     city: Silicon Valley

@@ -3,214 +3,264 @@
 <head>
 {% include head.html %}
 <script>document.documentElement.classList.add("js")</script>
-<noscript><style>.card__more{display:block!important}</style></noscript>
 </head>
 <body class="home">
 {%- assign p = site.data.profile -%}
 {%- assign J = site.data.journey -%}
 {%- assign C = site.data.credentials -%}
 {%- assign resume_file = site.static_files | where: "path", p.resume | first -%}
-{%- assign music_file = site.static_files | where: "path", p.music.file | first -%}
 {%- assign email = p.links | where: "label", "Email" | first -%}
 {%- assign gh = p.links | where: "label", "GitHub" | first -%}
 {%- assign li = p.links | where: "label", "LinkedIn" | first -%}
-<!-- flag{view_source_is_recon}  Reading the source is good recon. Type the flag anywhere on the page. -->
+{%- assign rings = J.rings | reverse -%}
+{%- assign total = 0 -%}{%- for r in J.rings -%}{%- for c in r.contacts -%}{%- if c.missions -%}{%- assign total = total | plus: c.missions.size -%}{%- endif -%}{%- endfor -%}{%- endfor -%}{%- assign total = total | plus: J.hangar.missions.size -%}
 <a class="skip" href="#main">Skip to content</a>
 
-<div class="sky" aria-hidden="true"><div class="sky__sun"></div></div>
-
-<header class="bar">
-  <a class="logo" href="#top">0x<b>Rakan</b></a>
-  <nav class="trip" aria-label="Stops on the flight">
-    <span class="trip__line"><i class="trip__fill"></i><svg class="trip__plane" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 11.5 22 3l-6.5 18-3.8-7.2L2 11.5Z"/><path d="m11.7 13.8 4-4"/></svg></span>
-    <ol>
-      {%- for r in J.rings %}
-      <li><a href="#{{ r.id }}" data-stop="{{ forloop.index0 }}"><i></i><span>{% if forloop.index0 < 2 %}{{ r.city }}{% else %}{{ r.label }}{% endif %}</span></a></li>
-      {%- endfor %}
-    </ol>
+<header class="nav" id="nav">
+  <a class="brand" href="#top"><span class="brand__mark" aria-hidden="true">RA</span><span class="brand__name">Rakan Almutairi</span></a>
+  <nav class="nav__links" aria-label="Sections">
+    <a href="#highlights">Highlights</a>
+    <a href="#work">Work</a>
+    <a href="#path">Path</a>
+    <a href="#about">About</a>
   </nav>
-  {%- if resume_file %}
-  <a class="resume" href="{{ p.resume | relative_url }}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg><span>Resume</span></a>
-  {%- endif %}
-  {%- if music_file %}
-  <button class="music" id="music" type="button" aria-pressed="false" title="{{ p.music.title }} by {{ p.music.artist }}" data-src="{{ p.music.file | relative_url }}"><span class="music__eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="music__label">Play music</span></button>
-  {%- endif %}
+  <div class="nav__cta">
+    {%- if resume_file %}<a class="btn btn--ghost btn--sm" href="{{ p.resume | relative_url }}" target="_blank" rel="noopener">Resume</a>{% endif %}
+    <a class="btn btn--light btn--sm" href="#contact">Contact</a>
+  </div>
 </header>
 
 <main id="main">
-<div class="flight" id="flight">
-  <svg class="route" id="route" aria-hidden="true"><path class="route__todo" id="route-todo"/><path class="route__done" id="route-done"/></svg>
-  <div class="plane" id="plane" aria-hidden="true" title="click me"><svg viewBox="0 0 64 64"><path class="plane__body" d="M4 30 60 6 40 58 30 37Z"/><path class="plane__fold" d="M30 37 60 6 24 33Z"/></svg></div>
 
-  <section class="hero" id="top">
-    <div class="hero__text">
-      <p class="hero__hi">Hi, I'm</p>
-      <h1 class="hero__name">{{ p.name }}</h1>
-      <p class="hero__role">{{ p.role }}. I break systems, defend them, and build the tools in between.</p>
-      <div class="hero__go">
-        <button class="btn btn--go" id="takeoff" type="button" data-wp-anchor>{% if music_file %}Take off with music{% else %}Take off{% endif %}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 11.5 22 3l-6.5 18-3.8-7.2L2 11.5Z"/></svg></button>
-        <a class="btn btn--ghost" href="#chicago" id="just-read">{% if music_file %}Just read{% else %}Start reading{% endif %}</a>
-      </div>
+<section class="hero" id="top">
+  <div class="hero__glow" aria-hidden="true"></div>
+  <div class="stage" id="stage">
+    <div class="layer layer--top">
+      <p class="hero__kicker">{{ p.role }}</p>
+      <h1 class="hero__name">Rakan<br>Almutairi</h1>
+      <p class="hero__lede">I break systems, defend them, and build the tools in between.</p>
     </div>
+    <div class="layer layer--xray" aria-hidden="true">
+      <p class="hero__kicker">0xRakan, Carnegie Mellon INI</p>
+      <p class="hero__name">Rakan<br>Almutairi</p>
+      <p class="hero__lede">5 critical CVEs. 100+ bank assessments. A CCDC blue team. Now: AI-driven attack and defense.</p>
+      <span class="note" style="--x:5%;--y:29%"><i></i>M.S. Information Security, CMU</span>
+      <span class="note" style="--x:33%;--y:41%"><i></i>CVE-2025-66209 to 66213, CVSS 9.4</span>
+      <span class="note" style="--x:10%;--y:57%"><i></i>OSCP, OSDA, CCNA, Security+</span>
+      <span class="note" style="--x:38%;--y:67%"><i></i>100+ assessments at Al Rajhi Bank</span>
+      <span class="note" style="--x:22%;--y:84%"><i></i>14th at National CCDC, 2024</span>
+    </div>
+    <div class="lens" id="lens" aria-hidden="true"><span>x-ray</span></div>
+  </div>
+  <a class="feature" href="/research/coolify-five-command-injections/">
+    <span class="feature__label"><i></i>Latest research</span>
+    <span class="feature__title">Five ways to root a Coolify host</span>
+    <span class="feature__meta"><b>5 critical CVEs</b><b>CVSS 9.4</b></span>
+    <span class="feature__go">Read the writeup</span>
+  </a>
+  <div class="hero__foot">
+    <div class="hero__actions">
+      <a class="btn btn--light" href="#work">See the work</a>
+      <a class="btn btn--ghost" href="#contact">Get in touch</a>
+      <p class="hero__hint" id="hint"><span class="hint__dot"></span><span class="hint__txt">Move your cursor over my name to look closer</span></p>
+    </div>
+    <ul class="proof" aria-label="Where my work has been">
+      <li>Carnegie Mellon University</li>
+      <li>Al Rajhi Bank</li>
+      <li>National CCDC</li>
+      <li>The Hacker News</li>
+    </ul>
+  </div>
+</section>
 
-    <aside class="pass" aria-label="The 30-second version">
-      <div class="pass__main">
-        <p class="pass__head"><span>Boarding pass</span><span>CMU INI</span></p>
-        <dl class="pass__grid">
-          <div class="pass__wide"><dt>Passenger</dt><dd>{{ p.name }}</dd></div>
-          <div class="pass__wide"><dt>Class</dt><dd>{{ p.role }}</dd></div>
-          <div><dt>From</dt><dd class="pass__city">CHI</dd><small>Chicago</small></div>
-          <div class="pass__arrow" aria-hidden="true">✈</div>
-          <div><dt>To</dt><dd class="pass__city">SV</dd><small>Silicon Valley</small></div>
-        </dl>
-        <ul class="pass__nums">
-          <li><b>5</b><span>critical CVEs, first semester at CMU</span></li>
-          <li><b>100+</b><span>security assessments at a bank</span></li>
-          <li><b>{{ C.certs.size }}</b><span>{% for c in C.certs %}{{ c.short }}{% unless forloop.last %}, {% endunless %}{% endfor %}</span></li>
+<section class="sec" id="highlights">
+  <header class="sec__head">
+    <h2 class="sec__title">The highlights</h2>
+    <p class="sec__sub">If you only have a minute, start here.</p>
+  </header>
+  <div class="bento">
+    <article class="tile tile--cve" data-open="coolify">
+      <div class="gauge" aria-hidden="true">
+        <svg viewBox="0 0 120 120"><defs><linearGradient id="g-crit" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#FF7A6B"/><stop offset="1" stop-color="#FF4D6D"/></linearGradient></defs><circle cx="60" cy="60" r="52" class="gauge__bg"/><circle cx="60" cy="60" r="52" class="gauge__val" pathLength="100"/></svg>
+        <p><b data-count="9.4" data-dec="1">9.4</b><span>CVSS 4.0</span></p>
+      </div>
+      <p class="tile__label tile__label--crit">Research, Fall 2025</p>
+      <h3 class="tile__title">Five critical CVEs in Coolify</h3>
+      <p class="tile__text">In my first semester at CMU I found five command injections in Coolify, the open-source alternative to Heroku and Vercel. Each one let an ordinary user run commands as root on every server it manages.</p>
+      <ul class="cve-list">{% for v in site.data.cves %}<li><span>{{ v.id }}</span>{{ v.component }}</li>{% endfor %}</ul>
+      <p class="tile__links"><a href="/research/coolify-five-command-injections/">Read the writeup</a><a href="https://thehackernews.com/2026/01/coolify-discloses-11-critical-flaws.html" target="_blank" rel="noopener">Covered by The Hacker News</a></p>
+    </article>
+
+    <article class="tile tile--bank" data-open="alrajhi">
+      <p class="tile__label">Offensive Security Engineer, 2025</p>
+      <p class="tile__big"><b data-count="100">100</b>+</p>
+      <h3 class="tile__title">Security assessments at Al Rajhi Bank</h3>
+      <p class="tile__text">Web apps, APIs, cloud and internal infrastructure in Riyadh, then purple team work so every finding became an alert that fires.</p>
+    </article>
+
+    <article class="tile tile--ccdc" data-open="depaul">
+      <p class="tile__label">Blue team lead, DePaul</p>
+      <h3 class="tile__title">Defending live networks against pro red teams</h3>
+      <ol class="podium">
+        <li><b>1st</b><span>Midwest CCDC Invitational</span><em>2022</em></li>
+        <li><b>2nd</b><span>Regional CCDC</span><em>2024</em></li>
+        <li><b>14th</b><span>National CCDC</span><em>2024</em></li>
+      </ol>
+    </article>
+
+    <article class="tile tile--ml" data-open="14-757">
+      <p class="tile__label">Adversarial ML, Spring 2026</p>
+      <p class="tile__big tile__big--sm"><b data-count="8.7" data-from="98.1" data-dec="1">8.7</b>%</p>
+      <h3 class="tile__title">A 98.1% accurate model, down to 8.7%</h3>
+      <svg class="spark" viewBox="0 0 200 60" aria-hidden="true"><path d="M2 8 C40 8 60 10 80 14 S120 30 140 44 S180 54 198 55"/></svg>
+    </article>
+
+    <article class="tile tile--now" data-open="14-798">
+      <p class="tile__label tile__label--live"><i></i>Now, Fall 2026</p>
+      <h3 class="tile__title">A cyber range that attacks itself</h3>
+      <p class="tile__text">For my practicum with Heinz College's Cyber Sim Lab I built the adversary automation: phishing, a Meterpreter session, recon and cleanup, all on a schedule.</p>
+    </article>
+
+    <article class="tile tile--certs">
+      <p class="tile__label">Certifications</p>
+      <ul class="certs">{% for c in C.certs %}<li><b>{{ c.short }}</b><span>{{ c.issuer }}</span></li>{% endfor %}</ul>
+    </article>
+  </div>
+</section>
+
+<section class="sec" id="work">
+  <header class="sec__head sec__head--row">
+    <div>
+      <h2 class="sec__title">Selected work</h2>
+      <p class="sec__sub">{{ total }} projects across offense, defense and building. Filter them, then open any card for the full story.</p>
+    </div>
+    <div class="filters" role="group" aria-label="Filter projects">
+      <button type="button" class="is-on" data-f="all">All</button>
+      <button type="button" data-f="break">Offense</button>
+      <button type="button" data-f="defend">Defense</button>
+      <button type="button" data-f="build">Build</button>
+    </div>
+  </header>
+  <div class="grid" id="grid">
+    {%- for r in rings %}{%- for c in r.contacts %}{%- for m in c.missions %}
+    <article class="card" data-tags="{{ c.tags | join: ' ' }}" data-open="{{ c.id }}" data-m="{{ forloop.index0 }}">
+      <p class="card__meta"><span>{{ r.label }}</span>{% if c.kind == 'course' %}<span>{{ c.code }}</span>{% elsif c.kind == 'work' %}<span>Work</span>{% else %}<span>Research</span>{% endif %}</p>
+      <h3 class="card__title"><button type="button">{{ m.title }}</button></h3>
+      <p class="card__from">{{ c.title }}</p>
+      {%- if m.metrics %}<p class="card__num"><b>{{ m.metrics[0].value }}</b> {{ m.metrics[0].label }}</p>
+      {%- elsif m.summary %}<p class="card__text">{{ m.summary }}</p>
+      {%- elsif m.did %}<p class="card__text">{{ m.did[0] }}</p>{% endif %}
+      <p class="card__tags">{% for t in c.tags %}<i class="tag t-{{ t }}">{% if t == 'break' %}Offense{% elsif t == 'defend' %}Defense{% else %}Build{% endif %}</i>{% endfor %}</p>
+    </article>
+    {%- endfor %}{%- endfor %}{%- endfor %}
+    {%- for m in J.hangar.missions %}
+    <article class="card" data-tags="{{ J.hangar.tags | join: ' ' }}" data-open="{{ J.hangar.id }}" data-m="{{ forloop.index0 }}">
+      <p class="card__meta"><span>Ongoing</span><span>Side project</span></p>
+      <h3 class="card__title"><button type="button">{{ m.title }}</button></h3>
+      <p class="card__from">{{ J.hangar.title }}</p>
+      <p class="card__text">{{ m.did[0] }}</p>
+      <p class="card__tags">{% for t in J.hangar.tags %}<i class="tag t-{{ t }}">{% if t == 'break' %}Offense{% elsif t == 'defend' %}Defense{% else %}Build{% endif %}</i>{% endfor %}</p>
+    </article>
+    {%- endfor %}
+  </div>
+  <p class="more"><button type="button" class="btn btn--ghost" id="more">Show all {{ total }} projects</button></p>
+</section>
+
+<section class="sec" id="path">
+  <header class="sec__head">
+    <h2 class="sec__title">The path so far</h2>
+    <p class="sec__sub">From what's next back to where it started. Click any course or role to open it.</p>
+  </header>
+  <div class="path">
+    <i class="path__line" aria-hidden="true"><i id="path-fill"></i></i>
+  <ol class="steps">
+    {%- for r in rings %}
+    <li class="step{% if r.planned %} step--next{% endif %}{% if r.id == 'f26' %} step--now{% endif %}" id="{{ r.id }}">
+      <div class="step__when">
+        <p class="step__label">{{ r.label }}</p>
+        <p class="step__city">{{ r.city }}</p>
+        {%- if r.id == 'f26' %}<p class="step__badge">Now</p>{% elsif r.planned %}<p class="step__badge step__badge--next">Next</p>{% endif %}
+      </div>
+      <i class="step__dot" aria-hidden="true"></i>
+      <div class="step__body">
+        <h3 class="step__title">{{ r.title }}</h3>
+        <p class="step__story">{{ r.story }}</p>
+        <ul class="step__items">
+          {%- for c in r.contacts %}
+          <li>{% if c.missions %}<button type="button" data-open="{{ c.id }}">{% else %}<span class="is-planned">{% endif %}{% if c.kind == 'course' %}<em>{{ c.code }}</em>{% endif %}{{ c.title }}{% if c.missions %}</button>{% else %}</span>{% endif %}</li>
+          {%- endfor %}
         </ul>
       </div>
-      <div class="pass__stub">
-        <p><span>Seen in</span><b>The Hacker News</b></p>
-        <p><span>Gate</span><b>{{ email.text }}</b></p>
-        <i class="pass__holo" aria-hidden="true"><b>0xR</b></i>
-        <i class="pass__code" aria-hidden="true"></i>
-      </div>
-    </aside>
-    <i class="wp" data-x=".5" data-anchor="takeoff"></i>
-  </section>
-
-  <section class="board" id="highlights" aria-labelledby="board-title">
-    <i class="wp board__wp" data-x=".035"></i>
-    <div class="board__head">
-      <h2 id="board-title">Departures</h2>
-      <p>The highlights, at a glance. Pick a row to open it.</p>
-      <p class="board__clock"><span>Local time, Silicon Valley</span> <b id="clock">--:--</b></p>
-    </div>
-    <table class="board__table">
-      <thead><tr><th scope="col">When</th><th scope="col">Destination</th><th scope="col" class="board__flight">Flight</th><th scope="col">Status</th></tr></thead>
-      <tbody>
-        {%- for row in site.data.board %}
-        <tr data-open="{{ row.open }}">
-          <td><span class="flap">{{ row.when }}</span></td>
-          <td><button type="button" class="board__go"><span class="flap">{{ row.to }}</span></button></td>
-          <td class="board__flight"><span class="flap">{{ row.flight }}</span></td>
-          <td class="tone-{{ row.tone }}"><span class="flap">{{ row.status }}</span></td>
-        </tr>
-        {%- endfor %}
-      </tbody>
-    </table>
-    <i class="wp board__wp board__wp--end" data-x=".035"></i>
-  </section>
-
-  {%- for r in J.rings %}
-  {%- if r.flight %}
-  <div class="leg{% if r.flight.same %} leg--lap{% endif %}">
-    <i class="wp" data-x="{% cycle '.72', '.3', '.7', '.32', '.68' %}"></i>
-    <p class="leg__label">{% if r.flight.same %}{{ r.flight.text }}{% else %}<span>{{ r.flight.from }} to {{ r.flight.to }}</span> <b>{{ r.flight.km }} km</b>{% endif %}</p>
-    {%- if r.flight.same %}<i class="wp" data-x="{% cycle 'a': '.86', '.14' %}"></i>{% endif %}
+    </li>
+    {%- endfor %}
+  </ol>
   </div>
-  {%- else %}
-  <div class="leg leg--first"><p class="leg__label"><span>Wheels up</span></p></div>
-  {%- endif %}
-  <section class="stop{% if r.planned %} stop--planned{% endif %}" id="{{ r.id }}" data-stop="{{ forloop.index0 }}">
-    <i class="wp stop__pin" data-pin></i>
-    <header class="stop__head">
-      <p class="stop__when"><b>{{ r.city }}</b> {{ r.label }}</p>
-      <h2 class="stop__title">{{ r.title }}</h2>
-      <p class="stop__story">{{ r.story }}</p>
-      {%- if r.note %}<p class="hand stop__note">{{ r.note }}</p>{% endif %}
-    </header>
-    <div class="stop__cards{% if r.planned %} stop__cards--tickets{% endif %}">
-      {%- for c in r.contacts %}
-      {% include card.html c=c place=r.city %}
-      {%- endfor %}
-    </div>
-    {%- if r.id == "riyadh" %}<span id="experience" class="anchor"></span>{% endif %}
-  </section>
-  {%- endfor %}
+</section>
 
-  <div class="leg"><i class="wp" data-x=".75"></i><p class="leg__label"><span>A detour to the hangar</span></p></div>
-  <section class="stop stop--hangar" id="hangar">
-    <i class="wp stop__pin" data-pin></i>
-    <header class="stop__head">
-      <p class="stop__when"><b>The hangar</b> Side projects</p>
-      <h2 class="stop__title">What I build for fun</h2>
-      <p class="stop__story">When nobody's grading, I build agents that attack and defend on their own.</p>
-      <p class="hand stop__note">still in the workshop</p>
-    </header>
-    <div class="stop__cards">{% include card.html c=J.hangar place="The hangar" %}</div>
-  </section>
-
-  <div class="leg"><i class="wp" data-x=".28"></i><p class="leg__label"><span>Meet the pilot</span></p></div>
-  <section class="pilot" id="about">
-    <i class="wp" data-x=".04"></i>
-    <h2 class="sec-title">Meet the pilot</h2>
-    <div class="pilot__body">
-      <div class="pilot__text">{% for para in p.about | split: "
-
-" %}<p>{{ para | strip | newline_to_br | replace: "<br />", " " }}</p>{% endfor %}</div>
-      <dl class="pilot__facts">
-        <div><dt>Into</dt><dd>{{ p.interests | join: ", " }}</dd></div>
-        <div><dt>Speaks</dt><dd>{{ p.languages }}</dd></div>
-        <div><dt>Off duty</dt><dd>{{ p.off_the_clock }}</dd></div>
+<section class="sec" id="about">
+  <header class="sec__head">
+    <h2 class="sec__title">About me</h2>
+  </header>
+  <div class="about">
+    <div class="about__text">{{ p.about | markdownify }}
+      <dl class="facts">
+        <div><dt>Languages</dt><dd>{{ p.languages }}</dd></div>
+        <div><dt>Off hours</dt><dd>{{ p.off_the_clock }}</dd></div>
       </dl>
     </div>
-    <p class="hand pilot__note">ask me about lock picking</p>
-  </section>
-
-  <section class="passport" id="certifications">
-    <i class="wp" data-x=".04"></i>
-    <h2 class="sec-title">Passport stamps</h2>
-    <p class="passport__sub">Certifications on the left, wins and press on the right.</p>
-    <div class="passport__book">
-      <ul class="passport__page" aria-label="Certifications">
-        {%- for c in C.certs %}
-        <li class="pstamp pstamp--{% cycle 'c': 'round', 'rect', 'rect', 'round' %}" style="--r:{% cycle 'r': '-8deg', '5deg', '-3deg', '9deg' %}">
-          <b>{{ c.short }}</b><span>{{ c.issuer }}</span><small>{{ c.name }}</small>
-        </li>
+    <div class="about__side">
+      <h3 class="side__title">What I work with</h3>
+      <ul class="skills">
+        {%- for s in site.data.skills %}
+        <li><p>{{ s.name }}</p><span>{{ s.tools }}</span></li>
         {%- endfor %}
       </ul>
-      <ul class="passport__page" aria-label="Recognition">
+      <h3 class="side__title">Recognition</h3>
+      <ul class="wins">
         {%- for x in C.recognition %}
-        <li class="pstamp pstamp--{% cycle 'd': 'rect', 'round', 'rect', 'round', 'rect' %} pstamp--win" style="--r:{% cycle 's': '4deg', '-7deg', '-2deg', '8deg', '-5deg' %}">
-          {%- if x.url %}<a href="{{ x.url }}" target="_blank" rel="noopener">{% endif %}<b>{{ x.year }}</b><span>{{ x.title }}</span>{% if x.url %}</a>{% endif %}
-        </li>
+        <li><span>{{ x.year }}</span><p>{% if x.url %}<a href="{{ x.url }}" target="_blank" rel="noopener">{{ x.title }}</a>{% else %}{{ x.title }}{% endif %}</p></li>
         {%- endfor %}
       </ul>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="landing" id="contact">
-    <i class="wp" data-x=".5" data-end></i>
-    <p class="landing__kicker">Landed. Thanks for flying with me.</p>
-    <h2 class="landing__title">Let's talk security.</h2>
-    <p class="landing__text">Building something that has to stay secure, or just want to trade CTF stories? My inbox is open.</p>
-    <div class="landing__links">
-      <a class="btn btn--go" href="{{ email.url }}">{{ email.text }}</a>
-      <button class="btn btn--ghost" type="button" id="copy-email" data-email="{{ email.text }}">Copy email</button>
+<section class="sec" id="contact">
+  <div class="cta">
+    <h2 class="cta__title">Let's talk security.</h2>
+    <p class="cta__text">Building something that has to stay secure, or want to compare notes on research, detection or CTFs? I'd like to hear about it.</p>
+    <div class="cta__actions">
+      <a class="btn btn--light btn--lg" href="{{ email.url }}">{{ email.text }}</a>
+      <button class="btn btn--ghost btn--lg" type="button" id="copy" data-email="{{ email.text }}">Copy email</button>
     </div>
-    <p class="landing__more">
+    <p class="cta__links">
       <a href="{{ gh.url }}" target="_blank" rel="noopener">GitHub</a>
       <a href="{{ li.url }}" target="_blank" rel="noopener">LinkedIn</a>
-      {%- if resume_file %}<a href="{{ p.resume | relative_url }}">Resume (PDF)</a>{% endif %}
-      <button type="button" id="share">Share this flight</button>
+      {%- if resume_file %}<a href="{{ p.resume | relative_url }}" target="_blank" rel="noopener">Resume</a>{% endif %}
     </p>
-  </section>
-</div>
-</main>
+  </div>
+</section>
 
 <footer class="foot">
   <span>&copy; {{ 'now' | date: '%Y' }} {{ p.name }}</span>
-  {%- if music_file %}<span>Music: <a href="{{ p.music.credit_url }}" target="_blank" rel="noopener">{{ p.music.title }} by {{ p.music.artist }}</a></span>{% endif %}
+  <a href="/research/coolify-five-command-injections/">Coolify writeup</a>
   <a href="{{ '/.well-known/security.txt' | relative_url }}">security.txt</a>
 </footer>
+</main>
 
-<dialog class="sheet" id="sheet" aria-labelledby="sheet-title">
-  <div class="sheet__bar"><span id="sheet-place"></span><button type="button" class="sheet__x" id="sheet-close" aria-label="Close">Close</button></div>
-  <div class="sheet__body" id="sheet-body"></div>
+<div class="details">
+  {%- for r in J.rings %}{%- for c in r.contacts %}{%- if c.missions %}
+  {% include detail.html c=c when=r.label %}
+  {%- endif %}{%- endfor %}{%- endfor %}
+  {% include detail.html c=J.hangar when="Side project, ongoing" %}
+</div>
+
+<dialog class="modal" id="modal" aria-labelledby="modal-title">
+  <div class="modal__bar"><span id="modal-crumb"></span><button type="button" class="modal__x" id="modal-close" aria-label="Close">Close</button></div>
+  <div class="modal__body" id="modal-body"></div>
 </dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="{{ '/assets/js/flight.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/site.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 </body>
 </html>
