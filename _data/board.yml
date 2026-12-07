@@ -1,0 +1,9 @@
+# The departures board under the hero: the highlights, at a glance.
+# Each row: when, to (destination), flight, status, tone (red | green | amber | dim), open (card id to open on click)
+- {when: "2025", to: "Coolify, 5 critical CVEs", flight: "CVE-2025-66209..13", status: "CVSS 9.4", tone: red, open: coolify}
+- {when: "2026", to: "The Hacker News", flight: "PRESS", status: "COVERED", tone: amber, open: coolify}
+- {when: "2025", to: "Al Rajhi Bank, Riyadh", flight: "OFFENSIVE SEC", status: "100+ ASSESSMENTS", tone: green, open: alrajhi}
+- {when: "2024", to: "National CCDC", flight: "BLUE TEAM LEAD", status: "14TH PLACE", tone: green, open: depaul}
+- {when: "2026", to: "Adversarial ML", flight: "14-757", status: "98% TO 8.7%", tone: red, open: "14-757"}
+- {when: "2026", to: "Heinz Cyber Sim Lab", flight: "14-798", status: "IN FLIGHT", tone: amber, open: "14-798"}
+- {when: "2027", to: "MITRE eCTF", flight: "14-722", status: "BOARDING", tone: dim, open: "14-722"}

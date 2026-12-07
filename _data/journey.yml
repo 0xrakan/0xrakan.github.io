@@ -1,0 +1,396 @@
+# The flight. Each stop is a place and a moment in time; its cards are courses, research or work.
+#   stop fields: id, label (when), city, title, story, note (my handwriting), flight (how we got here)
+#   flight: {from, to, km} for a real trip, or {same: true, text} when the city stays the same
+# Each card can hold any number of projects ("missions"):
+#   missions: title, team, role, summary, did (list), metrics (list of {value, label}),
+#             stack (list), links (list of {label, url})
+# tags: any of break, defend, build.   featured: true makes a card the big one in its stop.
+
+rings:
+  - id: chicago
+    label: 2020 to 2024
+    city: Chicago
+    title: Where I learned to defend
+    story: At DePaul I led network defense for our CCDC team, keeping live systems up while professional red teams tried to take them down.
+    note: 1st place in 2022!
+    contacts:
+      - id: depaul
+        code: 2020 to 2024
+        title: DePaul University and CCDC
+        short: DePaul and CCDC
+        kind: work
+        tags: [defend]
+        summary: >-
+          B.S. Network Engineering and Security and B.S. Cybersecurity (GPA 3.85). Led network
+          defense for the DePaul CCDC team against professional red teams.
+        missions:
+          - title: Blue team under live fire
+            metrics:
+              - {value: "1st", label: Midwest CCDC Invitational 2022}
+              - {value: "2nd", label: Regional CCDC 2024}
+              - {value: "14th", label: National CCDC 2024}
+            did:
+              - Network and Security Lead for DePaul Security Daemons, 2021 to 2024.
+              - Ran Splunk, Security Onion, Palo Alto and Cisco Firepower under active attack, and wrote the incident reports.
+              - As a Student Network Analyst, kept infrastructure across two campuses at 99.999% uptime and deployed 200+ Cisco VoIP phones.
+            stack: [Splunk, Security Onion, Palo Alto, Cisco]
+
+  - id: riyadh
+    label: 2025
+    city: Riyadh
+    title: Breaking into a bank, on purpose
+    story: At Al Rajhi Bank I attacked the bank's own systems, then sat with its defenders so every finding became an alert that fires.
+    flight: {from: Chicago, to: Riyadh, km: "11,247"}
+    contacts:
+      - id: alrajhi
+        code: Feb to Aug 2025
+        title: Offensive Security Engineer, Al Rajhi Bank
+        short: Al Rajhi Bank
+        kind: work
+        tags: [break, defend]
+        summary: Feb 2025 to Aug 2025, Riyadh. Offensive security, with a seat at the detection team's table.
+        missions:
+          - title: Breaking a bank, then helping it catch me
+            metrics:
+              - {value: "100+", label: security assessments}
+            did:
+              - Ran offensive assessments across web applications, APIs, cloud services and internal infrastructure.
+              - Performed penetration tests that surfaced critical authentication, business-logic and configuration flaws.
+              - Worked with detection and incident response in purple team exercises to validate alerts and close SIEM coverage gaps.
+              - Automated testing and reporting in Python and Bash, and drove 100+ findings to remediation.
+            stack: [Python, Bash]
+
+  - id: f25
+    label: Fall 2025
+    city: Pittsburgh
+    flight: {from: Riyadh, to: Pittsburgh, km: "10,913"}
+    title: First semester, five critical CVEs
+    story: While learning exploitation from first principles, I found five critical bugs in a real open-source platform.
+    note: this one made the news
+    contacts:
+      - id: coolify
+        code: CVE-2025-66209..13
+        title: Five critical CVEs in Coolify
+        short: Coolify CVEs
+        kind: research
+        featured: true
+        stamp: "CRITICAL ×5"
+        press: {label: Covered by The Hacker News, url: "https://thehackernews.com/2026/01/coolify-discloses-11-critical-flaws.html"}
+        tags: [break]
+        summary: >-
+          Independent research during my first semester at CMU. Five authenticated command injections in
+          Coolify, the open-source self-hosted alternative to Heroku and Vercel, each turning
+          an ordinary user into root on every server Coolify manages.
+        missions:
+          - title: Five ways to root a Coolify host
+            summary: >-
+              User-controlled values (a database name, a filename, a mount path) were placed
+              into root shell commands without escaping. Reported privately and fixed in
+              v4.0.0-beta.451.
+            metrics:
+              - {value: "5", label: critical CVEs}
+              - {value: "9.4", label: CVSS 4.0 score}
+            did:
+              - Found five injection points in database backup, database import, PostgreSQL init scripts, dynamic proxy configuration and file storage mount paths.
+              - Coordinated disclosure through GitHub Security Advisories, working with the maintainers on the fix.
+              - Covered by The Hacker News in January 2026.
+            stack: [Coolify, Laravel, Docker, SSH]
+            links:
+              - {label: read the writeup, url: /research/coolify-five-command-injections/}
+              - {label: advisory repo, url: "https://github.com/0xrakan/coolify-cve-2025-66209-66213"}
+
+      - id: "14-741"
+        code: "14-741"
+        title: Introduction to Information Security
+        short: Intro to InfoSec
+        kind: course
+        status: done
+        tags: [break, defend]
+        summary: >-
+          The MSIT-IS security core. Six problem sets of live CTF challenges, each solved and
+          written up with the vulnerability, the exploit and the fix.
+        missions:
+          - title: Five stack overflows, five ways around the defenses
+            did:
+              - Return-to-win with an unbounded gets() overflow.
+              - Beat ASLR on a non-PIE binary with a fixed jmp esp gadget into shellcode.
+              - Brute-forced a stack canary from leaked messages, then took control flow.
+              - Return-to-libc past NX, computing the libc base from a leaked puts address.
+              - NOP-sled of 5,000,000 bytes to land shellcode on a randomized stack.
+            stack: [GDB, Python, x86, Linux]
+          - title: Web and app exploitation
+            did:
+              - Stored XSS that called back to my webhook when the admin bot read the note.
+              - Login bypass and blind Boolean SQL injection, plus SQL injection in an Android app.
+              - Linux access control design with users, groups and permission bits.
+            stack: [JavaScript, SQL, Android, Linux]
+          - title: Breaking and using crypto
+            did:
+              - Broke Vigenère with n-gram statistics, recovered a reused one-time-pad key, attacked ECB and ran a padding-oracle attack.
+              - Hash length extension, certificate-chain validation in Python, and PGP end to end.
+              - Decrypted captured TLS with a premaster secret and dissected Kerberos in Wireshark.
+            stack: [Python, GPG, Wireshark]
+          - title: Patching an outdated dependency
+            summary: >-
+              A Flask app pinned Werkzeug 0.9.1 and ran with debug on, exposing the /console
+              debugger with no PIN, so anyone could run Python on the server. I showed the RCE
+              and patched it.
+            stack: [Flask, Werkzeug]
+
+      - id: "18-739D"
+        code: "18-739D"
+        title: "Special Topics in Security: Hacking and Offensive Security"
+        short: Hacking and Offensive Security
+        kind: course
+        status: done
+        tags: [break]
+        summary: >-
+          With David Brumley. Exploitation from first principles: buffer overflows, ROP,
+          return-to-libc, padding oracles and timing attacks, plus reproducing real CVEs.
+        missions:
+          - title: "WordPress attack chain: two CVEs and a malicious plugin"
+            team: Group of 5
+            role: Built and demoed the malicious plugin, presented mitigations
+            summary: >-
+              We reproduced two 2025 WordPress plugin CVEs and chained them into a full
+              takeover path on a lab site.
+            metrics:
+              - {value: "7.5", label: CVE-2025-5287 SQLi}
+              - {value: "7.2", label: CVE-2025-9519 RCE}
+            did:
+              - Blind Boolean SQL injection in the Likes and Dislikes plugin to pull a password hash one character at a time, then cracked it with hashcat.
+              - Logged in as an editor and abused the Easy Timer shortcode filter (filter=shell_exec) for a reverse shell as www-data.
+              - "My part: a malicious plugin that adds a fake Security Check page and hooks the login form, saving every password typed, to harvest the admin's password."
+              - Wrote the mitigations, from prepared statements to locking down the plugins folder.
+            stack: [WordPress, PHP, SQL, hashcat, Docker]
+
+      - id: "14-817"
+        code: "14-817"
+        title: Cyber Risk Modeling
+        short: Cyber Risk Modeling
+        kind: course
+        status: done
+        tags: [defend]
+        summary: Turning security into numbers and decisions leaders can act on, with FAIR, NIST RMF and MITRE ATT&CK.
+        missions:
+          - title: What does phishing cost? A Monte Carlo answer
+            summary: >-
+              Modeled a year of phishing as 650 attempts at an 8% success rate with losses of
+              $12,000 to $45,000 each, and simulated it 1,000 times.
+            metrics:
+              - {value: "$1.13M", label: expected annual loss}
+              - {value: "$1.43M", label: 95th percentile year}
+              - {value: "21%", label: chance of a year under $1M}
+            stack: [Excel, Monte Carlo, FAIR]
+          - title: Risk program for a satellite defense contractor
+            team: Group of 4
+            summary: >-
+              Built Orion Defense Technologies, a fictional $100M satellite-operations contractor,
+              and scoped its risk program around supply chain, insider threat, encryption and
+              continuity of satellite communications under attack.
+            stack: [MITRE ATT&CK, STRIDE, NIST SP 800-53, NIST RMF, Zero Trust]
+          - title: Framework strategy memo for a global bank
+            summary: Recommended PCI DSS, ISO/IEC 27001 and the NIST CSF together, written for the C-suite.
+
+  - id: s26
+    label: Spring 2026
+    city: Pittsburgh
+    flight: {same: true, text: "Same city, new semester. The plane does a lap."}
+    title: Breaking models, defending networks
+    story: I fooled machine learning models, defended an enterprise lab by lab, and built a network from scratch.
+    note: a 98% model, down to 8.7%
+    contacts:
+      - id: "14-757"
+        code: "14-757"
+        title: Introduction to Machine Learning with Adversaries in Mind
+        short: ML with Adversaries
+        kind: course
+        status: done
+        tags: [break, build]
+        summary: Building machine learning models, then breaking them the way an attacker would.
+        missions:
+          - title: Beating a spam filter three ways
+            metrics:
+              - {value: "99.99% → 0.1%", label: spam score after my evasion}
+              - {value: "3.8% → 75%", label: target flagged after one poisoned message}
+              - {value: "97.2%", label: accuracy of my stolen copy}
+            did:
+              - "Evasion: rewrote a spam message until a Naive Bayes filter called it clean."
+              - "Poisoning: crafted one message and label that the admin accepted, flipping a legitimate target message to spam."
+              - "Model extraction: cloned the filter from 5,000 probe queries."
+            stack: [Python, scikit-learn, Naive Bayes]
+          - title: Adversarial examples against a CNN
+            metrics:
+              - {value: "98.1% → 8.7%", label: "accuracy under FGSM, ε = 0.3"}
+              - {value: "1.1%", label: with the iterative attack}
+            did:
+              - Implemented FGSM, iterative and targeted attacks against an MNIST classifier.
+              - Tuned a CIFAR-10 CNN and attacked an SVM with single-pixel and additive-noise perturbations, then defended it.
+            stack: [PyTorch, CUDA, NumPy]
+          - title: The boiling frog attack on network anomaly detection
+            summary: >-
+              Built a PCA traffic anomaly detector on the Abilene backbone (28 links, 110 flows)
+              and stress-tested it with a slowly growing DoS.
+            did:
+              - The fixed detector catches the attack after about 3 doublings.
+              - The adaptive detector retrains on last week's traffic, so an attacker who ramps up slowly teaches it that the attack is normal and never gets caught.
+            stack: [Python, PCA, NumPy, Matplotlib]
+
+      - id: "14-761"
+        code: "14-761"
+        title: Applied Information Assurance
+        short: Applied Info Assurance
+        kind: course
+        status: done
+        tags: [defend]
+        summary: Enterprise defense hands-on, in a TopoMojo range, lab after lab.
+        missions:
+          - title: A containerized CTF suite for future students
+            team: Team of 3 (Caffeine Maintenance Unit)
+            role: Led the forensics challenge
+            summary: >-
+              Built three CTF challenges, forensics, OSINT and web or crypto, plus a quiz
+              platform that validates flags, all deployed with one Docker Compose command.
+            did:
+              - Designed the forensics challenge, a compromised system to investigate, and created its artifacts and evidence.
+              - Wrote the forensics walkthrough and the quiz questions.
+            stack: [Docker Compose, DFIR, OSINT]
+          - title: 12 enterprise defense labs
+            did:
+              - Active Directory exploitation and defense evasion.
+              - BGP hijacking with FRRouting, mitigated with RPKI.
+              - Detecting a RAT with pfSense; managing alerts and automating response with Security Onion cases.
+              - Incident response with Redline and Nighthawk; cloud forensics with SOF-ELK.
+              - Kubernetes threat detection and hardening; Suricata IDS compared with Zeek.
+              - Logging with OSSEC and Splunk, container analysis with Stratoshark, arpwatch and TLS.
+            stack: [Security Onion, Splunk, Suricata, Zeek, pfSense, Kubernetes]
+
+      - id: "14-760"
+        code: "14-760"
+        title: Advanced Real-World Data Networks
+        short: Advanced Networks
+        kind: course
+        status: done
+        tags: [build]
+        summary: Designing, building and automating enterprise networks, from VLANs to SDN.
+        missions:
+          - title: Building the Tartan network, lab by lab
+            summary: One enterprise network, built up across 9 labs in GNS3 with MikroTik RouterOS.
+            did:
+              - Static routing and RIP, then DHCP, NAT and network appliances.
+              - VLANs, DHCP relay and firewalls; OSPF and MPLS.
+              - GRE tunnels with configuration pushed by Ansible.
+              - IPv6 and BGP, then software-defined networking.
+            stack: [GNS3, MikroTik, Ansible, Wireshark]
+          - title: Network tools in Python
+            did:
+              - An ICMP host scanner, ARP-based LAN discovery and a port scanner, all in Scapy.
+              - An SDN firewall on a POX controller that installs MAC and IP deny rules as OpenFlow flows.
+              - Mesh and data-center topologies in Mininet, and wireless experiments in Mininet-WiFi.
+            stack: [Python, Scapy, Mininet, POX, OpenFlow]
+
+  - id: f26
+    label: Fall 2026
+    city: Silicon Valley
+    flight: {from: Pittsburgh, to: Silicon Valley, km: "3,620"}
+    title: A cyber range that attacks itself
+    story: I built an automated attacker for a training range, took apart a smart camera, and led recon on a car's CAN bus.
+    note: it phishes itself, on purpose
+    contacts:
+      - id: "14-798"
+        code: "14-798"
+        title: "INI Practicum Project: Heinz College Cyber Sim Lab"
+        short: Practicum, Cyber Sim Lab
+        kind: course
+        status: now
+        tags: [build, break, defend]
+        summary: >-
+          AI-enabled cyber defense operations. Extending Heinz College's Cyber Sim Lab with
+          realistic scenarios and agent-driven attack and defense.
+        missions:
+          - title: Operation Secure Skies
+            summary: >-
+              A drone maker is about to air its big-game ad when an extortion email arrives:
+              pay or the shopping site goes down. The trainee is the last responder left, with
+              three AI agents to help.
+            did:
+              - Built the enterprise range on TopoMojo with Samba Active Directory, a DMZ mail server and employee workstations, and debugged it into a working scenario.
+              - Wrote the defender's DFIR runbook and the cyber extortion incident response plan.
+            stack: [TopoMojo, Samba AD, VyOS, Linux]
+          - title: An attacker that runs itself
+            summary: >-
+              Built the automation that plays the adversary, so the scenario can be reset and
+              re-run on demand.
+            did:
+              - A FastAPI orchestration server that schedules timed and dependent tasks across registered machines.
+              - Client agents on employee workstations that simulate user behavior, like opening a malicious attachment.
+              - "An attacker API that builds a macro-laced Office document with Metasploit, delivers it by phishing email, waits for a Meterpreter session and runs recon."
+              - Cleanup scripts to restore every machine for the next run.
+            stack: [Python, FastAPI, Flask, Metasploit, Nextcloud]
+
+      - id: "14-829"
+        code: "14-829"
+        title: Mobile and IoT Security
+        short: Mobile and IoT Security
+        kind: course
+        status: now
+        tags: [break, defend]
+        summary: Taking apart real phone apps, IoT devices and vehicle networks.
+        missions:
+          - title: RadioHack, CAN bus attacks on a Volkswagen
+            team: Team of 4
+            role: Recon and exploit lead
+            did:
+              - Captured CAN traffic from a US-spec Volkswagen Passat to find frames worth spoofing.
+              - Moved attack demos onto an isolated bench of four ESP32 boards on a shared 500 kbit/s bus.
+              - Built the listen-only intrusion detection node that flags spoofed frames.
+            stack: [CAN bus, ESP32]
+          - title: Tearing down a TP-Link Tapo C210 camera
+            did:
+              - Mapped the system across firmware, the Tapo app, TP-Link's cloud and the local KLAP protocol.
+              - Found every C210 uses the same hardcoded RSA public key in its handshake, so one leaked key affects the whole product line.
+              - Found a fallback to hardcoded default credentials in KLAP, and that firmware is never published for outside review.
+            stack: [jadx, apktool, Android]
+          - title: Android apps, static and dynamic
+            did:
+              - Analyzed four apps (a Bluetooth terminal, an expense tracker, an OBD-II tracker and an attendance app) with APKiD, jadx, apktool, MobSF and mitmproxy on a rooted emulator.
+              - Checked every MobSF finding by hand instead of trusting the score, and found a Pairip license check it missed.
+              - Unpacked the anti-analysis protections of Nuki Smart Lock and SHAREit.
+            stack: [MobSF, mitmproxy, jadx, APKiD]
+          - title: Drones as first responders
+            summary: >-
+              Designed security for 8 responder drones protecting a 50,000-seat stadium from
+              hostile drones. They detect, track and warn, while mitigation stays with certified
+              law enforcement, as federal counter-drone law requires.
+            stack: [Threat modeling, IoT architecture]
+
+  - id: s27
+    label: Spring 2027
+    planned: true
+    city: Silicon Valley
+    flight: {same: true, text: "One more semester in the sun."}
+    title: What's next
+    story: My final semester goes deeper into the stack, from binaries and embedded chips to the cloud.
+    note: boarding soon
+    contacts:
+      - {id: "14-819", code: "14-819", title: Introduction to Software Reverse-Engineering, short: Reverse Engineering, kind: course, status: next, tags: [break]}
+      - {id: "14-722", code: "14-722", title: "Special Topics: Competitive Embedded System Design and Exploitation (MITRE eCTF)", short: MITRE eCTF, kind: course, status: next, tags: [break, build]}
+      - {id: "14-848", code: "14-848", title: Cloud Infrastructure and Services, short: Cloud Infrastructure, kind: course, status: next, tags: [build]}
+      - {id: "14-736", code: "14-736", title: "Distributed Systems: Techniques, Infrastructure, and Services", short: Distributed Systems, kind: course, status: next, tags: [build]}
+
+# In the hangar: personal work.
+hangar:
+  id: agents
+  code: personal
+  title: Autonomous red and blue agents
+  short: Red vs blue agents
+  kind: personal
+  tags: [build, break, defend]
+  summary: A personal research project, in progress.
+  missions:
+    - title: Agents that fight each other
+      did:
+        - Red agents attack and adapt between rounds; blue agents harden, investigate and rebuild what was compromised.
+        - A judge agent scores each round and a CISO agent sets priorities for the next one.
+        - Runs on Kali with hosted open models.
+      stack: [Python, LLM agents, Kali Linux]

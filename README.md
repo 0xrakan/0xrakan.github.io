@@ -1,37 +1,38 @@
-# Rakan Almutairi - Security Research Portfolio
+# 0xrakan.github.io
 
-Professional portfolio showcasing my work in offensive security, vulnerability research, and penetration testing.
+My personal site, built with Jekyll and served by GitHub Pages. The home page is a
+paper plane flying through my story: Chicago, Riyadh, Pittsburgh, Silicon Valley.
 
-**Live Site:** [https://0xrakan.github.io](https://0xrakan.github.io)
+## Editing content
 
-## About
+Everything lives in `_data/`, so you rarely touch HTML:
 
-This is my personal security research portfolio built with Jekyll and hosted on GitHub Pages.
+- `_data/profile.yml`: name, intro, about, links, music credit
+- `_data/journey.yml`: the stops on the flight and their cards (courses, work, research).
+  Add a project under a card's `missions:`. Add a new semester by copying a stop.
+- `_data/credentials.yml`: certifications and recognition (the passport stamps)
+- `_posts/`: writeups, served at `/research/<title>/`
 
-## Highlights
+Deep links open a card directly, for example `/#coolify` or `/#14-757`.
 
-- 5 CVE Discoveries (CVSS 10.0)
-- OSCP & OSDA Certified
-- CMU Graduate Student (Information Security)
-- 100+ Security Assessments
-- CCDC Competition Winner
+## Music
 
-## CVE Discoveries
+`assets/audio/theme.mp3` plays when a visitor presses "Take off with music". Delete the file
+and the music button disappears. The credit comes from `music:` in `_data/profile.yml`.
 
-- CVE-2025-66213: File Storage Directory Mount Path Injection
-- CVE-2025-66212: Dynamic Proxy Configuration Injection
-- CVE-2025-66211: PostgreSQL Init Script Injection
-- CVE-2025-66209: Database Backup Command Injection
-- CVE-2025-66210: Database Import Command Injection
+## Resume
 
-Full details: [Public Advisory](https://github.com/0xrakan/coolify-cve-2025-66209-66213)
+Save a PDF as `assets/Rakan-Almutairi-Resume.pdf` and a "Resume (PDF)" link appears.
 
-## Contact
+## Run it locally (optional)
 
-- Email: ralmutai@andrew.cmu.edu
-- LinkedIn: [linkedin.com/in/rakan-almutairi-105441169](https://linkedin.com/in/rakan-almutairi-105441169)
-- GitHub: [@0xrakan](https://github.com/0xrakan)
+```
+bundle install
+bundle exec jekyll serve
+```
 
----
+Then open http://localhost:4000.
 
-Built with [Minimal Mistakes Jekyll Theme](https://github.com/mmistakes/minimal-mistakes)
+## Easter eggs
+
+There are a few. Start by reading the page source.

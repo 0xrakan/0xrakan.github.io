@@ -1,36 +1,22 @@
----
----
-
 <!doctype html>
-{% include copyright.html %}
-<html lang="{{ site.locale | replace: "_", "-" | default: "en" }}" class="no-js">
-  <head>
-    {% include head.html %}
-    {% include head/custom.html %}
-  </head>
-
-  <body class="layout--{{ page.layout | default: layout.layout }}{% if page.classes or layout.classes %}{{ page.classes | default: layout.classes | join: ' ' | prepend: ' ' }}{% endif %}" dir="{% if site.rtl %}rtl{% else %}ltr{% endif %}">
-    {% include_cached skip-links.html %}
-    {% include_cached masthead.html %}
-
-    <div class="initial-content">
-      {{ content }}
-      {% include after-content.html %}
-    </div>
-
-    {% if site.search == true %}
-      <div class="search-content">
-        {% include_cached search/search_form.html %}
-      </div>
-    {% endif %}
-
-    <div id="footer" class="page__footer">
-      <footer>
-        {% include footer/custom.html %}
-        {% include_cached footer.html %}
-      </footer>
-    </div>
-
-    {% include scripts.html %}
-  </body>
+<html lang="{{ site.lang | default: 'en' }}">
+<head>
+{% include head.html %}
+</head>
+<body class="{{ page.body_class | default: 'page' }}">
+<a class="skip" href="#main">Skip to content</a>
+<div class="doc">
+  <header class="doc__top">
+    <a class="logo" href="{{ '/' | relative_url }}">0x<b>Rakan</b></a>
+    <a class="chip" href="{{ '/' | relative_url }}">Back to the flight</a>
+  </header>
+  <main id="main">
+{{ content }}
+  </main>
+  <footer class="doc__foot">
+    <span>&copy; {{ 'now' | date: '%Y' }} {{ site.data.profile.name }}</span>
+    <a href="{{ '/.well-known/security.txt' | relative_url }}">security.txt</a>
+  </footer>
+</div>
+</body>
 </html>

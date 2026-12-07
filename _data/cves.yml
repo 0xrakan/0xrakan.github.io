@@ -1,0 +1,56 @@
+# Published CVEs. Newest research first; add a new block for each new CVE.
+# score/vector are the CNA (GitHub) CVSS 4.0 values shown on NVD.
+- id: CVE-2025-66209
+  product: Coolify
+  component: Database backup
+  summary: Database names in backup jobs reach a root shell unescaped.
+  ghsa: GHSA-vm5p-43qh-7pmq
+  cwe: CWE-78
+  score: 9.4
+  severity: Critical
+  published: 2025-12-23
+  writeup: /research/coolify-five-command-injections/#cve-2025-66209
+
+- id: CVE-2025-66210
+  product: Coolify
+  component: Database import
+  summary: The same unescaped database name, reached through the import flow.
+  ghsa: GHSA-q33h-22xm-4cgh
+  cwe: CWE-78
+  score: 9.4
+  severity: Critical
+  published: 2025-12-23
+  writeup: /research/coolify-five-command-injections/#cve-2025-66210
+
+- id: CVE-2025-66211
+  product: Coolify
+  component: PostgreSQL init scripts
+  summary: Init-script filenames are concatenated into a shell command.
+  ghsa: GHSA-24mp-fc9q-c884
+  cwe: CWE-78
+  score: 9.4
+  severity: Critical
+  published: 2025-12-23
+  writeup: /research/coolify-five-command-injections/#cve-2025-66211
+
+- id: CVE-2025-66212
+  product: Coolify
+  component: Dynamic proxy configuration
+  summary: Proxy config filenames break out of the command that writes them.
+  ghsa: GHSA-q7rg-2j7p-83gp
+  cwe: CWE-78
+  score: 9.4
+  severity: Critical
+  published: 2025-12-23
+  writeup: /research/coolify-five-command-injections/#cve-2025-66212
+
+- id: CVE-2025-66213
+  product: Coolify
+  component: File storage mount path
+  summary: A storage directory's mount path is executed as part of a root command.
+  ghsa: GHSA-cj2c-9jx8-j427
+  cwe: CWE-78
+  score: 9.4
+  severity: Critical
+  published: 2025-12-23
+  writeup: /research/coolify-five-command-injections/#cve-2025-66213

@@ -1,0 +1,58 @@
+# Who you are. Edit freely; every page reads from here.
+name: Rakan Almutairi
+handle: 0xRakan
+role: Security engineer and researcher
+location: Carnegie Mellon University, Silicon Valley
+
+# Shown on the gate and the quick view.
+intro: >-
+  I break systems, defend them, and build the tools in between. Five critical
+  CVEs in Coolify, 100+ assessments at Al Rajhi Bank, a CCDC blue-team lead,
+  and now AI-driven attack and defense at Carnegie Mellon.
+
+# The "whoami" host and the About part of the quick view. Blank line = new paragraph.
+about: |
+  I'm a security engineer finishing an M.S. in Information Security at Carnegie
+  Mellon's Information Networking Institute, split between Pittsburgh and Silicon
+  Valley.
+
+  I've worked both sides. At Al Rajhi Bank I ran offensive assessments against
+  web apps, APIs, cloud and internal infrastructure, then sat with the detection
+  team so every finding became an alert that fires. At DePaul I led the CCDC team,
+  defending live networks against professional red teams.
+
+  I'm drawn to the places where software meets the physical world and where AI
+  meets security: IoT and vehicle networks, cyber ranges, and agents that attack
+  and defend on their own.
+
+interests:
+  - Vulnerability research
+  - Detection engineering and DFIR
+  - IoT, OT/ICS and automotive security
+  - AI security and agentic tooling
+  - Network and infrastructure security
+
+off_the_clock: Lock picking, CTFs, and taking apart things I own.
+languages: Arabic and English
+
+links:
+  - label: Email
+    url: mailto:ralmutai@andrew.cmu.edu
+    text: ralmutai@andrew.cmu.edu
+  - label: GitHub
+    url: https://github.com/0xrakan
+    text: github.com/0xrakan
+  - label: LinkedIn
+    url: https://www.linkedin.com/in/rakan-almutairi-105441169
+    text: in/rakan-almutairi-105441169
+
+# Drop your resume at assets/Rakan-Almutairi-Resume.pdf and a download link appears automatically.
+resume: /assets/Rakan-Almutairi-Resume.pdf
+
+# Background music. Put a track you have a license for at the file path below and it plays
+# instead of the generated soundtrack. Remove the file and the site falls back to generated music.
+music:
+  file: /assets/audio/theme.mp3
+  title: Aozora
+  artist: Declan DP
+  credit_url: https://declandp.info

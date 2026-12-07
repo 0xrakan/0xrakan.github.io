@@ -1,0 +1,37 @@
+# Work and education, newest first.
+work:
+  - org: Al Rajhi Bank
+    title: Offensive Security Engineer
+    dates: Feb 2025 to Aug 2025
+    place: Riyadh, Saudi Arabia
+    points:
+      - Ran 100+ offensive security assessments across web applications, APIs, cloud services and internal infrastructure.
+      - Performed penetration tests that surfaced critical authentication, business-logic and configuration flaws.
+      - Worked with detection and incident response in purple team exercises to validate alerts and close SIEM coverage gaps.
+      - Automated testing and reporting in Python and Bash, and drove 100+ findings to remediation with engineering teams.
+
+  - org: DePaul University
+    title: Student Network Analyst
+    dates: Jul 2022 to Jun 2024
+    place: Chicago, IL
+    points:
+      - Kept enterprise network infrastructure across two campuses at 99.999% uptime.
+      - Deployed and managed 200+ Cisco VoIP phones and network endpoints.
+
+  - org: DePaul Security Daemons (CCDC team)
+    title: Network and Security Lead
+    dates: Jun 2021 to Jun 2024
+    place: Chicago, IL
+    points:
+      - Led the team's network defense in live competitions against professional red teams.
+      - Ran Splunk, Security Onion, Palo Alto and Cisco Firepower under active attack, and wrote the incident reports.
+
+education:
+  - school: Carnegie Mellon University
+    degree: M.S. Information Technology, Information Security
+    detail: Information Networking Institute, bicoastal (Pittsburgh and Silicon Valley)
+    dates: Aug 2025 to May 2027
+  - school: DePaul University
+    degree: B.S. Network Engineering and Security, B.S. Cybersecurity
+    detail: School of Computing, GPA 3.85
+    dates: Sep 2020 to Jun 2024

@@ -1,9 +1,0 @@
-main:
-  - title: "About"
-    url: /about/
-  - title: "CVEs"
-    url: /cves/
-  - title: "Experience"
-    url: /experience/
-  - title: "Certifications"
-    url: /certifications/
