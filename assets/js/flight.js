@@ -328,8 +328,7 @@
     if (loops === 5) toast("<b>5 loops.</b> The plane is getting dizzy.");
   });
   function confetti() {
-    if (REDUCED || !document.body.animate) return toast("<b>+30 lives.</b> Wrong game, right instinct.");
-    toast("<b>+30 lives.</b> Wrong game, right instinct.");
+    if (REDUCED || !document.body.animate) return;
     for (var i = 0; i < 18; i++) (function (i) {
       var el = document.createElement("div"); el.className = "confetti";
       el.innerHTML = '<svg viewBox="0 0 64 64" width="100%" height="100%"><path d="M4 30 60 6 40 58 30 37Z" fill="' + ["#fff", "#FFC53D", "#E5482F"][i % 3] + '" stroke="#0F2240" stroke-width="3" stroke-linejoin="round"/></svg>';
@@ -339,14 +338,49 @@
         { duration: 1600 + Math.random() * 1400, delay: i * 70, easing: "cubic-bezier(.3,.2,.6,1)" }).onfinish = function () { el.remove(); };
     })(i);
   }
-  var kon = "ArrowUp ArrowUp ArrowDown ArrowDown ArrowLeft ArrowRight ArrowLeft ArrowRight b a".split(" "), kp = 0, typed = "";
+  var kon = "ArrowUp ArrowUp ArrowDown ArrowDown ArrowLeft ArrowRight ArrowLeft ArrowRight b a".split(" "), kp = 0;
   document.addEventListener("keydown", function (e) {
     kp = e.key === kon[kp] ? kp + 1 : (e.key === kon[0] ? 1 : 0);
-    if (kp === kon.length) { kp = 0; confetti(); }
-    if (e.key.length === 1) {
-      typed = (typed + e.key).slice(-40);
-      if (typed.slice(-26) === "flag{view_source_is_recon}") { typed = ""; toast("<b>Correct flag.</b> Recon is half the job. Nice work.", 4500); confetti(); }
+    if (kp === kon.length) { kp = 0; toast("<b>+30 lives.</b> Wrong game, right instinct."); confetti(); }
+  });
+
+  // flag terminal: start typing "fl..." anywhere and a prompt shows what you type
+  var FLAG = "flag{view_source_is_recon}", buf = "", term = null, termT;
+  function showTerm() {
+    if (!term) {
+      term = document.createElement("div"); term.className = "term"; term.setAttribute("role", "status");
+      term.innerHTML = '<span class="term__p">submit&gt;</span> <span class="term__t"></span><i class="term__c"></i><small>Enter to submit, Esc to cancel</small>';
+      document.body.appendChild(term);
     }
+    $(".term__t", term).textContent = buf;
+    term.classList.add("is-on");
+    clearTimeout(termT); termT = setTimeout(closeTerm, 8000);
+  }
+  function closeTerm() { buf = ""; if (term) term.classList.remove("is-on"); }
+  function submitFlag() {
+    var ok = buf === FLAG;
+    closeTerm();
+    if (ok) { toast("<b>Correct flag.</b> Recon is half the job. Nice work.", 4500); confetti(); }
+    else toast("<b>Not quite.</b> The real flag is hiding in the page source.", 3800);
+  }
+  document.addEventListener("keydown", function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey || /input|textarea/i.test(e.target.tagName)) return;
+    var open = term && term.classList.contains("is-on");
+    if (open) {
+      if (e.key === "Escape") { e.preventDefault(); closeTerm(); return; }
+      if (e.key === "Enter") { e.preventDefault(); submitFlag(); return; }
+      if (e.key === "Backspace") { e.preventDefault(); buf = buf.slice(0, -1); if (!buf) closeTerm(); else showTerm(); return; }
+      if (e.key.length === 1) {
+        e.preventDefault();
+        buf = (buf + e.key).slice(0, 60); showTerm();
+        if (e.key === "}") setTimeout(submitFlag, 250);
+      }
+      return;
+    }
+    if (e.key.length !== 1) return;
+    var next = (buf + e.key).toLowerCase();
+    if ("flag{".indexOf(next) === 0) { buf = next; if (buf.length >= 2) { e.preventDefault(); showTerm(); } }
+    else buf = e.key.toLowerCase() === "f" ? "f" : "";
   });
   console.log("%c0xRakan", "font: 800 28px sans-serif; color: #E5482F", "\nOpening the console on a security engineer's site. Respect.\nThere's a flag in the page source. Type it anywhere on the page.");
 
