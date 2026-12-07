@@ -18,7 +18,7 @@ Deep links open a card directly, for example `/#coolify` or `/#14-757`.
 
 ## Resume
 
-Save a PDF as `assets/Rakan-Almutairi-Resume.pdf` and a Resume button appears in the top bar and the contact section.
+Your resume lives at `assets/Rakan-Almutairi-Resume.pdf`. Upload a new PDF with the same name to update it; the Resume buttons (top bar, hero, contact) link to it automatically.
 
 ## Run it locally (optional)
 

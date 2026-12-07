@@ -17,14 +17,12 @@ rings:
     note: 1st place in 2022!
     contacts:
       - id: depaul
-        code: 2020 to 2024
-        title: DePaul University and CCDC
-        short: DePaul and CCDC
+        code: Jun 2021 to Jun 2024
+        title: Network and Security Lead, DePaul Security Daemons (CCDC)
+        short: CCDC lead
         kind: work
         tags: [defend]
-        summary: >-
-          B.S. Network Engineering and Security and B.S. Cybersecurity (GPA 3.85). Led network
-          defense for the DePaul CCDC team against professional red teams.
+        summary: Led network defense for DePaul's Collegiate Cyber Defense Competition team, keeping live networks up while professional red teams attacked them.
         missions:
           - title: Blue team under live fire
             metrics:
@@ -32,10 +30,28 @@ rings:
               - {value: "2nd", label: Regional CCDC 2024}
               - {value: "14th", label: National CCDC 2024}
             did:
-              - Network and Security Lead for DePaul Security Daemons, 2021 to 2024.
-              - Ran Splunk, Security Onion, Palo Alto and Cisco Firepower under active attack, and wrote the incident reports.
-              - As a Student Network Analyst, kept infrastructure across two campuses at 99.999% uptime and deployed 200+ Cisco VoIP phones.
-            stack: [Splunk, Security Onion, Palo Alto, Cisco]
+              - Managed red and blue team operations during live cyber defense competitions.
+              - Ran Splunk, Security Onion, Palo Alto and Cisco Firepower under active attack.
+              - Wrote incident response reports with actionable remediation.
+            stack: [Splunk, Security Onion, Palo Alto, Cisco Firepower]
+
+      - id: depaul-net
+        code: Jul 2022 to Jun 2024
+        title: Student Network Analyst, DePaul University
+        short: Network Analyst
+        kind: work
+        tags: [defend, build]
+        summary: Kept DePaul's enterprise network running across two campuses while I finished my degree.
+        missions:
+          - title: Keeping a university network up
+            metrics:
+              - {value: "99.999%", label: network uptime}
+              - {value: "200+", label: Cisco VoIP phones and endpoints deployed}
+            did:
+              - Maintained enterprise network infrastructure at 99.999% uptime.
+              - Deployed and managed 200+ Cisco VoIP phones and network endpoints.
+              - Supported monitoring and security operations across two campuses.
+            stack: [Cisco, VoIP, Network monitoring]
 
   - id: riyadh
     sha: bedb7b0
@@ -95,7 +111,7 @@ rings:
               v4.0.0-beta.451.
             metrics:
               - {value: "5", label: critical CVEs}
-              - {value: "9.4", label: CVSS 4.0 score}
+              - {value: "10.0", label: CVSS score, per The Hacker News}
             did:
               - Found five injection points in database backup, database import, PostgreSQL init scripts, dynamic proxy configuration and file storage mount paths.
               - Coordinated disclosure through GitHub Security Advisories, working with the maintainers on the fix.

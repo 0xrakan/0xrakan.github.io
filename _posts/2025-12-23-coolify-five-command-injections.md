@@ -33,7 +33,7 @@ container boundary, and from there everything Coolify can reach.
 All five share the same CWE and score:
 
 - **Weakness:** CWE-78, OS command injection
-- **CVSS 4.0:** 9.4 Critical, `CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H`
+- **CVSS:** 10.0, Critical, as reported by [The Hacker News](https://thehackernews.com/2026/01/coolify-discloses-11-critical-flaws.html)
 - **Fixed in:** [v4.0.0-beta.451](https://github.com/coollabsio/coolify/releases/tag/v4.0.0-beta.451), via [coollabsio/coolify#7375](https://github.com/coollabsio/coolify/pull/7375)
 
 ## Why these matter

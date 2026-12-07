@@ -1,9 +1,9 @@
-# "What I work with" on the About section. Keep tools to ones used in the projects on the site.
-- {name: Exploitation, tools: "GDB, Metasploit, hashcat, Python, x86, ROP, ret2libc"}
-- {name: Web and application security, tools: "SQL injection, XSS, auth and business-logic flaws, WordPress, Laravel"}
-- {name: Detection and incident response, tools: "Splunk, Security Onion, Suricata, Zeek, Redline, SOF-ELK"}
-- {name: Networks, tools: "BGP, OSPF, MPLS, VLANs, MikroTik, Ansible, Scapy, SDN"}
+# "What I work with" on the About section. Keep tools to ones you've actually used.
+- {name: Offensive security, tools: "Web and API testing, vulnerability research, adversary emulation, Metasploit, GDB, hashcat"}
+- {name: Detection and incident response, tools: "Splunk, Security Onion, ELK, Suricata, Zeek, Redline"}
+- {name: Network security, tools: "Palo Alto, Cisco Firepower, pfSense, BGP, OSPF, VLANs, MikroTik"}
+- {name: Automation, tools: "Python, Bash, PowerShell, FastAPI, LLM agents, Ansible"}
+- {name: Operating systems, tools: "Linux (Kali, Ubuntu), Windows Server"}
 - {name: IoT, mobile and automotive, tools: "CAN bus, ESP32, jadx, apktool, MobSF, mitmproxy"}
-- {name: Cloud and containers, tools: "Docker, Kubernetes, pfSense, TopoMojo"}
+- {name: Cloud and containers, tools: "Docker, Kubernetes, TopoMojo"}
 - {name: AI and ML security, tools: "PyTorch, scikit-learn, evasion, poisoning, model extraction"}
-- {name: Automation, tools: "Python, FastAPI, LLM agents, cyber range orchestration"}

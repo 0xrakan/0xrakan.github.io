@@ -12,8 +12,8 @@ intro: >-
 
 # The "whoami" host and the About part of the quick view. Blank line = new paragraph.
 about: |
-  I'm a security engineer finishing an M.S. in Information Security at Carnegie
-  Mellon's Information Networking Institute, split between Pittsburgh and Silicon
+  I'm a security engineer finishing an M.S. in Information Technology (Information
+  Security) at Carnegie Mellon's Information Networking Institute, split between Pittsburgh and Silicon
   Valley.
 
   I've worked both sides. At Al Rajhi Bank I ran offensive assessments against
@@ -32,6 +32,16 @@ interests:
   - AI security and agentic tooling
   - Network and infrastructure security
 
+education:
+  - school: Carnegie Mellon University
+    degree: M.S. Information Technology (Information Security)
+    detail: Information Networking Institute, Pittsburgh and Silicon Valley
+    when: Aug 2025 to May 2027
+  - school: DePaul University
+    degree: B.S. Network Engineering and Security, and Cybersecurity
+    detail: School of Computing, Chicago. GPA 3.85
+    when: Sep 2020 to Jun 2024
+
 off_the_clock: Lock picking, CTFs, and taking apart things I own.
 languages: Arabic and English
 
@@ -43,8 +53,8 @@ links:
     url: https://github.com/0xrakan
     text: github.com/0xrakan
   - label: LinkedIn
-    url: https://www.linkedin.com/in/rakan-almutairi-105441169
-    text: in/rakan-almutairi-105441169
+    url: https://www.linkedin.com/in/rakan-almutairi-0xrakan
+    text: in/rakan-almutairi-0xrakan
 
 # Drop your resume at assets/Rakan-Almutairi-Resume.pdf and a download link appears automatically.
 resume: /assets/Rakan-Almutairi-Resume.pdf

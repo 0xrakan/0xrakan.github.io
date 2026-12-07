@@ -9,9 +9,9 @@
 
   // ------------------------------------------------------------------ x-ray lens
   var stage = $("#stage"), xray = $(".layer--xray"), lens = $("#lens"), hint = $("#hint");
-  var L = { x: 0, y: 0, r: 0 }, T = { x: 0, y: 0, r: 0 }, pointer = false, lastMove = 0, visible = true, t0 = performance.now();
+  var L = { x: 0, y: 0, r: 0 }, T = { x: 0, y: 0, r: 0 }, pointer = false, lastMove = 0, visible = true, t0 = performance.now(), paused = REDUCED, pauseAt = 0;
   function idleTarget(now) {
-    var w = stage.offsetWidth, h = stage.offsetHeight, t = (now - t0) / 1000;
+    var w = stage.offsetWidth, h = stage.offsetHeight, t = (paused ? pauseAt : now - t0) / 1000;
     T.x = w * (0.34 + 0.24 * Math.sin(t * 0.45));
     T.y = h * (0.5 + 0.16 * Math.sin(t * 0.83 + 1));
   }
@@ -39,6 +39,9 @@
     stage.addEventListener("pointerleave", function () { pointer = false; });
     if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(stage);
     if (window.matchMedia("(pointer: coarse)").matches && hint) $(".hint__txt", hint).textContent = "Drag across my name to look closer";
+    var lt = $("#lens-toggle");
+    function setPaused(v) { if (v && !paused) pauseAt = performance.now() - t0; if (!v && paused) t0 = performance.now() - pauseAt; paused = v; lt.setAttribute("aria-pressed", String(v)); lt.textContent = v ? "Play animation" : "Pause animation"; }
+    if (lt) { setPaused(paused); lt.addEventListener("click", function () { setPaused(!paused); }); }
     requestAnimationFrame(lensFrame);
   }
 
@@ -108,6 +111,15 @@
     opener = from || document.activeElement; openId = id;
     body.innerHTML = src.innerHTML;
     var t = $(".detail__title", body); if (t) t.id = "modal-title";
+    var all = $$(".details .detail"), i = all.indexOf(src), prev = all[(i - 1 + all.length) % all.length], next = all[(i + 1) % all.length];
+    var nav = document.createElement("nav"); nav.className = "modal__nav"; nav.setAttribute("aria-label", "More projects");
+    [[prev, "Previous"], [next, "Next"]].forEach(function (x) {
+      var b = document.createElement("button"); b.type = "button"; b.textContent = x[1];
+      var bb = document.createElement("b"); bb.textContent = $(".detail__title", x[0]).textContent; b.appendChild(bb);
+      b.addEventListener("click", function () { open(x[0].dataset.id, null, opener); });
+      nav.appendChild(b);
+    });
+    body.appendChild(nav);
     crumb.textContent = $$(".detail__meta span", src).map(function (s) { return s.textContent.trim(); }).join(" / ");
     if (!modal.open) { if (modal.showModal) modal.showModal(); else modal.setAttribute("open", ""); }
     body.scrollTop = 0;
@@ -138,13 +150,19 @@
   });
 
   // ------------------------------------------------------------------ nav, timeline progress
-  var nav = $("#nav"), links = $$(".nav__links a"), secs = links.map(function (a) { return $(a.getAttribute("href")); });
+  var nav = $("#nav"), links = $$(".nav__links a"), secs = links.map(function (a) { return $(a.getAttribute("href")); }), toTop = $("#to-top"), menu = $("#menu");
+  function setMenu(v) { nav.classList.toggle("is-open", v); menu.setAttribute("aria-expanded", String(v)); }
+  menu.addEventListener("click", function () { setMenu(!nav.classList.contains("is-open")); });
+  links.forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
+  document.addEventListener("click", function (e) { if (!nav.contains(e.target)) setMenu(false); });
   var path = $(".path"), fill = $("#path-fill"), steps = $$(".step");
   function onScroll() {
     nav.classList.toggle("is-scrolled", window.scrollY > 20);
     var y = window.innerHeight * 0.4, on = -1;
     secs.forEach(function (s, i) { if (s && s.getBoundingClientRect().top <= y) on = i; });
-    links.forEach(function (a, i) { a.classList.toggle("is-on", i === on); });
+    links.forEach(function (a, i) { a.classList.toggle("is-on", i === on); if (i === on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+    toTop.classList.toggle("is-on", window.scrollY > window.innerHeight);
     if (path) {
       var r = path.getBoundingClientRect(), mark = window.innerHeight * 0.6;
       var p = Math.max(0, Math.min(1, (mark - r.top) / Math.max(1, r.height - 40)));

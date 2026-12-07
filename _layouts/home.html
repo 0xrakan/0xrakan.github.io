@@ -18,12 +18,14 @@
 
 <header class="nav" id="nav">
   <a class="brand" href="#top"><span class="brand__mark" aria-hidden="true">RA</span><span class="brand__name">Rakan Almutairi</span></a>
-  <nav class="nav__links" aria-label="Sections">
+  <nav class="nav__links" id="nav-links" aria-label="Sections">
     <a href="#highlights">Highlights</a>
     <a href="#work">Work</a>
     <a href="#path">Path</a>
     <a href="#about">About</a>
+    <a href="#contact" class="nav__only-menu">Contact</a>
   </nav>
+  <button type="button" class="nav__menu" id="menu" aria-expanded="false" aria-controls="nav-links">Menu</button>
   <div class="nav__cta">
     {%- if resume_file %}<a class="btn btn--ghost btn--sm" href="{{ p.resume | relative_url }}" target="_blank" rel="noopener">Resume</a>{% endif %}
     <a class="btn btn--light btn--sm" href="#contact">Contact</a>
@@ -44,8 +46,8 @@
       <p class="hero__kicker">0xRakan, Carnegie Mellon INI</p>
       <p class="hero__name">Rakan<br>Almutairi</p>
       <p class="hero__lede">5 critical CVEs. 100+ bank assessments. A CCDC blue team. Now: AI-driven attack and defense.</p>
-      <span class="note" style="--x:5%;--y:29%"><i></i>M.S. Information Security, CMU</span>
-      <span class="note" style="--x:33%;--y:41%"><i></i>CVE-2025-66209 to 66213, CVSS 9.4</span>
+      <span class="note" style="--x:5%;--y:29%"><i></i>M.S. Information Security track, CMU</span>
+      <span class="note" style="--x:33%;--y:41%"><i></i>CVE-2025-66209 to 66213, CVSS 10.0</span>
       <span class="note" style="--x:10%;--y:57%"><i></i>OSCP, OSDA, CCNA, Security+</span>
       <span class="note" style="--x:38%;--y:67%"><i></i>100+ assessments at Al Rajhi Bank</span>
       <span class="note" style="--x:22%;--y:84%"><i></i>14th at National CCDC, 2024</span>
@@ -55,13 +57,14 @@
   <a class="feature" href="/research/coolify-five-command-injections/">
     <span class="feature__label"><i></i>Latest research</span>
     <span class="feature__title">Five ways to root a Coolify host</span>
-    <span class="feature__meta"><b>5 critical CVEs</b><b>CVSS 9.4</b></span>
+    <span class="feature__meta"><b>5 critical CVEs</b><b>CVSS 10.0</b></span>
     <span class="feature__go">Read the writeup</span>
   </a>
   <div class="hero__foot">
     <div class="hero__actions">
       <a class="btn btn--light" href="#work">See the work</a>
-      <a class="btn btn--ghost" href="#contact">Get in touch</a>
+      {%- if resume_file %}<a class="btn btn--ghost" href="{{ p.resume | relative_url }}" target="_blank" rel="noopener">Download resume</a>{% else %}<a class="btn btn--ghost" href="#contact">Get in touch</a>{% endif %}
+      <button type="button" class="lens-toggle" id="lens-toggle" aria-pressed="false">Pause animation</button>
       <p class="hero__hint" id="hint"><span class="hint__dot"></span><span class="hint__txt">Move your cursor over my name to look closer</span></p>
     </div>
     <ul class="proof" aria-label="Where my work has been">
@@ -82,7 +85,7 @@
     <article class="tile tile--cve" data-open="coolify">
       <div class="gauge" aria-hidden="true">
         <svg viewBox="0 0 120 120"><defs><linearGradient id="g-crit" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#FF7A6B"/><stop offset="1" stop-color="#FF4D6D"/></linearGradient></defs><circle cx="60" cy="60" r="52" class="gauge__bg"/><circle cx="60" cy="60" r="52" class="gauge__val" pathLength="100"/></svg>
-        <p><b data-count="9.4" data-dec="1">9.4</b><span>CVSS 4.0</span></p>
+        <p><b data-count="10" data-dec="1">10.0</b><span>CVSS score</span></p>
       </div>
       <p class="tile__label tile__label--crit">Research, Fall 2025</p>
       <h3 class="tile__title">Five critical CVEs in Coolify</h3>
@@ -123,7 +126,7 @@
 
     <article class="tile tile--certs">
       <p class="tile__label">Certifications</p>
-      <ul class="certs">{% for c in C.certs %}<li><b>{{ c.short }}</b><span>{{ c.issuer }}</span></li>{% endfor %}</ul>
+      <ul class="certs">{% for c in C.certs %}<li>{% if c.verify %}<a href="{{ c.verify }}" target="_blank" rel="noopener" aria-label="Verify {{ c.name }}">{% endif %}<b>{{ c.short }}</b><span>{{ c.issuer }}{% if c.verify %}<em>Verify</em>{% endif %}</span>{% if c.verify %}</a>{% endif %}</li>{% endfor %}</ul>
     </article>
   </div>
 </section>
@@ -135,10 +138,10 @@
       <p class="sec__sub">{{ total }} projects across offense, defense and building. Filter them, then open any card for the full story.</p>
     </div>
     <div class="filters" role="group" aria-label="Filter projects">
-      <button type="button" class="is-on" data-f="all">All</button>
-      <button type="button" data-f="break">Offense</button>
-      <button type="button" data-f="defend">Defense</button>
-      <button type="button" data-f="build">Build</button>
+      <button type="button" class="is-on" data-f="all" aria-pressed="true">All</button>
+      <button type="button" data-f="break" aria-pressed="false">Offense</button>
+      <button type="button" data-f="defend" aria-pressed="false">Defense</button>
+      <button type="button" data-f="build" aria-pressed="false">Build</button>
     </div>
   </header>
   <div class="grid" id="grid">
@@ -209,6 +212,12 @@
       </dl>
     </div>
     <div class="about__side">
+      <h3 class="side__title">Education</h3>
+      <ul class="edu">
+        {%- for e in p.education %}
+        <li><p class="edu__school">{{ e.school }}</p><p>{{ e.degree }}</p><span>{{ e.detail }}. {{ e.when }}</span></li>
+        {%- endfor %}
+      </ul>
       <h3 class="side__title">What I work with</h3>
       <ul class="skills">
         {%- for s in site.data.skills %}
@@ -259,6 +268,7 @@
   <div class="modal__bar"><span id="modal-crumb"></span><button type="button" class="modal__x" id="modal-close" aria-label="Close">Close</button></div>
   <div class="modal__body" id="modal-body"></div>
 </dialog>
+<a class="to-top" id="to-top" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></svg></a>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="{{ '/assets/js/site.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
