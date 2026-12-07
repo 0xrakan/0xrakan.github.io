@@ -43,3 +43,11 @@ exclude:
   - Gemfile.lock
   - vendor
   - tools
+
+
+# The picture shown when the link is shared.
+defaults:
+  - scope:
+      path: ""
+    values:
+      image: /assets/img/og.png
