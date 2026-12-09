@@ -205,7 +205,9 @@
     <h2 class="sec__title">About me</h2>
   </header>
   <div class="about">
-    <div class="about__text">{{ p.about | markdownify }}
+    <div class="about__text">
+      <img class="about__photo" src="{{ '/assets/img/rakan.jpg' | relative_url }}" alt="Rakan Almutairi" width="400" height="400" loading="lazy" decoding="async">
+      {{ p.about | markdownify }}
       <dl class="facts">
         <div><dt>Languages</dt><dd>{{ p.languages }}</dd></div>
         <div><dt>Off hours</dt><dd>{{ p.off_the_clock }}</dd></div>
