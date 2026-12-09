@@ -230,6 +230,7 @@ html:not(.js) .layer--xray, html:not(.js) .lens { display: none; }
 
 /* about */
 .about { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(2rem, 5vw, 5rem); }
+.about__photo { display: block; width: 156px; height: 156px; border-radius: 50%; object-fit: cover; margin: 0 0 1.8rem; outline: 1px solid var(--xray); outline-offset: 5px; filter: grayscale(1) contrast(1.04); }
 .about__text p { font-size: 1.16rem; line-height: 1.7; color: #C5CEDA; max-width: 40rem; }
 .about__text p + p { margin-top: 1.15rem; }
 .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; padding-top: 1.4rem; border-top: 1px solid var(--line); }
@@ -339,6 +340,7 @@ html:not(.js) .layer--xray, html:not(.js) .lens { display: none; }
   .tile--certs .certs { grid-template-columns: repeat(4, 1fr); }
   .grid { grid-template-columns: 1fr 1fr; }
   .about { grid-template-columns: 1fr; }
+  .about__photo { width: 128px; height: 128px; }
   .note { font-size: 0.66rem; }
 }
 @media (max-width: 680px) {
